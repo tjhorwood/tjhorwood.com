@@ -1,8 +1,8 @@
-import Script from 'next/script';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import RefreshRouteOnSave from '@/components/RefreshRouteOnSave';
+import UmamiAnalytics from '@/components/UmamiAnalytics';
 import { getMediaUrl } from '@/lib/media';
 import { mediaAbsoluteUrl, normalizeSiteUrl } from '@/lib/seo';
 import { getProfile, getSiteSettings } from '@/payload/queries/getGlobals';
@@ -64,25 +64,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang='en' className='scrollbar-hide' suppressHydrationWarning>
       <body className='min-w-0 overflow-x-hidden bg-background antialiased'>
-        <Script
-          id='matomo-analytics'
-          strategy='afterInteractive'
-          dangerouslySetInnerHTML={{
-            __html: `
-              var _paq = window._paq = window._paq || [];
-              /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-              _paq.push(['trackPageView']);
-              _paq.push(['enableLinkTracking']);
-              (function() {
-                var u="//matomo.tjhorwood.com/";
-                _paq.push(['setTrackerUrl', u+'matomo.php']);
-                _paq.push(['setSiteId', '1']);
-                var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-                g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
-              })();
-            `,
-          }}
-        />
+        <UmamiAnalytics />
         <RefreshRouteOnSave />
         <ThemeProvider
           attribute='class'

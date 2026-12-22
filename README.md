@@ -72,13 +72,63 @@ Key settings:
 - `NEXT_PUBLIC_SITE_URL` for public canonical URLs
 - `S3_*` and `GARAGE_*` for Garage-backed Payload media storage
 
+## Analytics (Umami)
+
+The public frontend uses Umami; the Payload admin layout is not tracked.
+
+1. Open `https://analytics.tjhorwood.com` (internal alias: `https://umami.lab.tjhorwood.com`), add/select
+   the `tjhorwood.com` website. Its public website UUID (not an API key) is
+   `fb1e9a81-69ec-4017-b1fe-9cfe326775e9`, also provided in `.env.example`.
+2. Set `NEXT_PUBLIC_UMAMI_WEBSITE_ID` before `pnpm build`. A blank value disables
+   tracking. For Docker builds, pass it explicitly:
+   ```bash
+   # Set BUILD_PAYLOAD_SECRET to a fresh, disposable build-only secret (not production).
+   docker build --secret id=payload_secret,env=BUILD_PAYLOAD_SECRET --build-arg NEXT_PUBLIC_UMAMI_WEBSITE_ID="$NEXT_PUBLIC_UMAMI_WEBSITE_ID" -t "registry.tjhorwood.com/tjhorwood/tjhorwood:umami-$(git rev-parse --short=12 HEAD)" .
+   ```
+   Next.js embeds this public value in the client bundle. Changing only a running
+   container's environment does not update it; rebuild the image first.
+3. The public tracker URL is explicitly `https://analytics.tjhorwood.com/script.js`,
+   with `data-host-url="https://analytics.tjhorwood.com"` for the collector.
+   Configure public DNS/ingress for the HTTPS script and cross-origin `/api/send`.
+   The public dashboard uses Umami authentication; its internal alias remains available.
+   No same-origin `/umami` fallback is configured. BuildKit mounts the disposable
+   build secret only during compilation; production still needs its own runtime
+   `PAYLOAD_SECRET`. Local `.env*` files are excluded from the Docker context.
+4. After deployment, check browser Network for the script and successful collector
+   requests, navigate between public routes, then confirm pageviews in Umami.
+   Repeat with DNT/GPC enabled and confirm neither endpoint is requested.
+
+Tracking loads only in production on `tjhorwood.com` and `www.tjhorwood.com`.
+Localhost, previews, development/test builds, DNT and GPC opt-outs do not request
+its script. Umami's native automatic pageviews/history integration handles SPA
+navigation; do not add a second route-change tracker. No visitor identification
+or custom conversion tracking is configured. DNT is also enabled on the tracker
+as defense in depth; privacy preferences are checked before loading it.
+
+Run `pnpm test:analytics` for tracker configuration/privacy regression tests.
+This migration changes this site's tracker only; it does not retire shared Matomo
+infrastructure or alter other sites' analytics.
+
 ## Deployment
 
 ### Docker Compose
 
+The frontend follows `registry.tjhorwood.com/tjhorwood/tjhorwood:latest` by explicit
+request. The current release also has the stable tag `v1.0.3`
+(source revision `7c8c1c942ace2f24c40d9e136c8eb0a4f7592e64`). It contains the
+public analytics URL and website ID at build time. Deploy only the frontend:
+
 ```bash
-docker compose -f compose.yml up -d
+docker compose -f compose.yml config --quiet
+docker compose -f compose.yml pull frontend
+docker compose -f compose.yml up -d --no-deps --no-build --pull never frontend
 ```
+
+Do not recreate Postgres/Garage or remove volumes for an analytics-only release.
+Before deployment, tag the previous frontend image `tjhorwood-frontend:rollback-before-umami`.
+For rollback, restore the previous Compose image and recreate only the frontend.
+Verify the running image ID, HTTP readiness and the browser's actual `script#umami-analytics`
+(`defer`, `src`, `data-website-id`), plus successful `/api/send` requests.
 
 ## Contact
 
