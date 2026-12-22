@@ -1,3 +1,5 @@
+'use client';
+
 import cn from 'clsx';
 import { usePathname } from 'next/navigation';
 
@@ -10,8 +12,10 @@ export default function NavLink({ href, children }) {
   return (
     <Link
       className={cn(
-        'cursor-pointer rounded-lg px-4 py-2 hover:bg-secondary border hover:border-border',
-        active ? 'bg-secondary border-border' : 'border-transparent',
+        'cursor-pointer rounded-full px-3.5 py-2 uppercase tracking-[0.08em] transition-colors',
+        active
+          ? 'bg-secondary text-foreground'
+          : 'text-muted-foreground hover:text-foreground',
       )}
       href={href}
     >
