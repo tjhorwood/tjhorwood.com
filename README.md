@@ -113,8 +113,8 @@ infrastructure or alter other sites' analytics.
 
 ### Docker Compose
 
-The frontend image is pinned to `registry.tjhorwood.com/tjhorwood/tjhorwood:umami-cfee585f65fe`
-(source revision `cfee585f65fecd3f46c635e45d5061bfdc6266ae`). It contains the
+The frontend image is pinned to `registry.tjhorwood.com/tjhorwood/tjhorwood:umami-7c8c1c942ace`
+(source revision `7c8c1c942ace2f24c40d9e136c8eb0a4f7592e64`). It contains the
 public analytics URL and website ID at build time. Deploy only the frontend:
 
 ```bash
