@@ -27,6 +27,8 @@ ENV NEXT_PUBLIC_UMAMI_WEBSITE_ID=$NEXT_PUBLIC_UMAMI_WEBSITE_ID
 
 RUN --mount=type=secret,id=payload_secret,required=true \
     PAYLOAD_SECRET="$(cat /run/secrets/payload_secret)" pnpm build
+# A clean checkout may contain no public assets; runtime media is volume-backed.
+RUN mkdir -p /app/public
 
 # 3. Runner Stage: Create the final, lean production image
 FROM base AS runner
