@@ -28,6 +28,7 @@ export function getUmamiScriptProps({
     'data-domains': UMAMI_DOMAINS,
     'data-host-url': 'https://analytics.tjhorwood.com',
     'data-website-id': websiteId.trim(),
+    defer: true,
     id: 'umami-analytics',
     src: 'https://analytics.tjhorwood.com/script.js',
     strategy: 'afterInteractive',

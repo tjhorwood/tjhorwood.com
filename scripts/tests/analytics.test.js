@@ -15,6 +15,7 @@ test('production uses the public tracker and collector with native SPA tracking'
     'data-domains': 'tjhorwood.com,www.tjhorwood.com',
     'data-host-url': 'https://analytics.tjhorwood.com',
     'data-website-id': production.websiteId,
+    defer: true,
     id: 'umami-analytics',
     src: 'https://analytics.tjhorwood.com/script.js',
     strategy: 'afterInteractive',
