@@ -21,6 +21,10 @@ RUN apk add --no-cache curl
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NEXT_DISABLE_SWC_NATIVE=1
 
+# NEXT_PUBLIC values are compiled into the browser bundle, not read at runtime.
+ARG NEXT_PUBLIC_UMAMI_WEBSITE_ID
+ENV NEXT_PUBLIC_UMAMI_WEBSITE_ID=$NEXT_PUBLIC_UMAMI_WEBSITE_ID
+
 RUN pnpm build
 
 # 3. Runner Stage: Create the final, lean production image
