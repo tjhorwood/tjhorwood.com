@@ -113,7 +113,8 @@ infrastructure or alter other sites' analytics.
 
 ### Docker Compose
 
-The frontend image is pinned to `registry.tjhorwood.com/tjhorwood/tjhorwood:umami-7c8c1c942ace`
+The frontend follows `registry.tjhorwood.com/tjhorwood/tjhorwood:latest` by explicit
+request. The current release also has the stable tag `v1.0.3`
 (source revision `7c8c1c942ace2f24c40d9e136c8eb0a4f7592e64`). It contains the
 public analytics URL and website ID at build time. Deploy only the frontend:
 
