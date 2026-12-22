@@ -82,16 +82,18 @@ The public frontend uses Umami; the Payload admin layout is not tracked.
 2. Set `NEXT_PUBLIC_UMAMI_WEBSITE_ID` before `pnpm build`. A blank value disables
    tracking. For Docker builds, pass it explicitly:
    ```bash
-   docker build --build-arg NEXT_PUBLIC_UMAMI_WEBSITE_ID="$NEXT_PUBLIC_UMAMI_WEBSITE_ID" -t registry.tjhorwood.com/tjhorwood/tjhorwood:latest .
+   # Set BUILD_PAYLOAD_SECRET to a fresh, disposable build-only secret (not production).
+   docker build --secret id=payload_secret,env=BUILD_PAYLOAD_SECRET --build-arg NEXT_PUBLIC_UMAMI_WEBSITE_ID="$NEXT_PUBLIC_UMAMI_WEBSITE_ID" -t registry.tjhorwood.com/tjhorwood/tjhorwood:latest .
    ```
    Next.js embeds this public value in the client bundle. Changing only a running
    container's environment does not update it; rebuild the image first.
-3. The tracker URL is explicitly `https://umami.lab.tjhorwood.com/script.js`,
-   with `data-host-url="https://umami.lab.tjhorwood.com"` for the collector.
-   This is intentionally an internal-only hostname: only visitors whose browsers
-   can reach it will be tracked. Public visitors without access will not report
-   analytics. No same-origin `/umami` fallback is configured. Ensure internal
-   browsers can reach this HTTPS endpoint and its cross-origin `/api/send`.
+3. The public tracker URL is explicitly `https://analytics.tjhorwood.com/script.js`,
+   with `data-host-url="https://analytics.tjhorwood.com"` for the collector.
+   Configure public DNS/ingress for the HTTPS script and cross-origin `/api/send`.
+   The dashboard remains internal at `https://umami.lab.tjhorwood.com`.
+   No same-origin `/umami` fallback is configured. BuildKit mounts the disposable
+   build secret only during compilation; production still needs its own runtime
+   `PAYLOAD_SECRET`. Local `.env*` files are excluded from the Docker context.
 4. After deployment, check browser Network for the script and successful collector
    requests, navigate between public routes, then confirm pageviews in Umami.
    Repeat with DNT/GPC enabled and confirm neither endpoint is requested.

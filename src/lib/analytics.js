@@ -26,10 +26,10 @@ export function getUmamiScriptProps({
   return {
     'data-do-not-track': 'true',
     'data-domains': UMAMI_DOMAINS,
-    'data-host-url': 'https://umami.lab.tjhorwood.com',
+    'data-host-url': 'https://analytics.tjhorwood.com',
     'data-website-id': websiteId.trim(),
     id: 'umami-analytics',
-    src: 'https://umami.lab.tjhorwood.com/script.js',
+    src: 'https://analytics.tjhorwood.com/script.js',
     strategy: 'afterInteractive',
   };
 }

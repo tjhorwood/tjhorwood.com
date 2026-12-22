@@ -9,14 +9,14 @@ const production = {
   websiteId: 'd5f789cd-485f-4386-9d70-0dacaf13d374',
 };
 
-test('production uses the configured internal tracker and collector with native SPA tracking', () => {
+test('production uses the public tracker and collector with native SPA tracking', () => {
   assert.deepEqual(getUmamiScriptProps(production), {
     'data-do-not-track': 'true',
     'data-domains': 'tjhorwood.com,www.tjhorwood.com',
-    'data-host-url': 'https://umami.lab.tjhorwood.com',
+    'data-host-url': 'https://analytics.tjhorwood.com',
     'data-website-id': production.websiteId,
     id: 'umami-analytics',
-    src: 'https://umami.lab.tjhorwood.com/script.js',
+    src: 'https://analytics.tjhorwood.com/script.js',
     strategy: 'afterInteractive',
   });
   assert.ok(

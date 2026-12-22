@@ -25,7 +25,8 @@ ENV NEXT_DISABLE_SWC_NATIVE=1
 ARG NEXT_PUBLIC_UMAMI_WEBSITE_ID
 ENV NEXT_PUBLIC_UMAMI_WEBSITE_ID=$NEXT_PUBLIC_UMAMI_WEBSITE_ID
 
-RUN pnpm build
+RUN --mount=type=secret,id=payload_secret,required=true \
+    PAYLOAD_SECRET="$(cat /run/secrets/payload_secret)" pnpm build
 
 # 3. Runner Stage: Create the final, lean production image
 FROM base AS runner
